@@ -9,7 +9,7 @@ https://docs.mcuviewer.com by `.github/workflows/deploy.yml` on push to `main`. 
 | Page | Source of truth in MCUViewer-private |
 | --- | --- |
 | `Introduction/` | `cmake/modules/PostBuildAndPackaging.cmake`, `.github/workflows/build_*.yaml` (packages, min OS versions) |
-| `VariableViewer/` | `src/Gui/Gui.cpp`, `GuiPlotsTree.cpp`, `GuiVariableTableWindow.hpp`, `GuiVariableEditWindow.hpp`, `GuiPlotEdit.hpp`, `GuiGroupEdit.hpp`, `GuiStatisticsWindow.hpp`, `Common/PlotContextMenu.cpp`, `Common/CursorRenderer.cpp`, `PlotCanvas/` |
+| `VariableViewer/` | `src/Gui/Gui.cpp`, `GuiPlotsTree.cpp`, `GuiVariableTableWindow.hpp`, `GuiVariableEditWindow.hpp`, `GuiPlotEdit.hpp`, `GuiGroupEdit.hpp`, `GuiStatisticsWindow.hpp`, `GuiTriggerStrip.cpp`, `Common/PlotContextMenu.cpp`, `Common/CursorRenderer.cpp`, `Common/TriggerOverlay.cpp`, `PlotCanvas/`; trigger behaviour in `src/Core/DataHandler/TriggerEngine.cpp` |
 | `TraceViewer/` | `src/Gui/GuiSwoControl.cpp`, `GuiSwoPlots.cpp`, trace part of `GuiAcqusition.cpp` |
 | `Recorder/` | `src/Gui/GuiPlotsTree.cpp` (`drawRecorderRunMode`), `drawRecorder` in `GuiAcqusition.cpp`, `srcTarget/Recorder` |
 | `SerialDriver/` | `drawDebugProbeSettingsSerial` in `GuiAcqusition.cpp`, `srcTarget/SerialDriver` |

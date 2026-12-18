@@ -2,14 +2,14 @@
 . "$PSScriptRoot\..\ShotLib.ps1"
 Use-ShotInstance
 
-Open-ShotVariableEdit 358            # test.frac_i16
+Open-ShotVariableEdit 384            # test.frac_i16
 Save-Shot "VariableProperties"
-Close-ShotDialog
+Close-ShotDialog; Wait-Shot { -not (Test-ShotDialogOpen) } "the Variable Edit window to close"
 
-Open-ShotVariableEdit 228            # ErrorOvervoltage - test.errorWord >> 5 & 0x1
+Open-ShotVariableEdit 254            # ErrorOvervoltage - test.errorWord >> 5 & 0x1
 Save-Shot "ErrorBits"
-Close-ShotDialog
+Close-ShotDialog; Wait-Shot { -not (Test-ShotDialogOpen) } "the Variable Edit window to close"
 
-Open-ShotVariableEdit 384            # test.frac_i16_FR - copy of test.frac_i16 interpreted as fixed point
+Open-ShotVariableEdit 410            # test.frac_i16_FR - copy of test.frac_i16 interpreted as fixed point
 Save-Shot "Fractional"
-Close-ShotDialog
+Close-ShotDialog; Wait-Shot { -not (Test-ShotDialogOpen) } "the Variable Edit window to close"

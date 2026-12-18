@@ -1,5 +1,5 @@
 ---
-description: "Read, write and plot MCU variables in real time from your *.elf file: variable import, fixed-point and enum interpretation, cursors, statistics and CSV export."
+description: "Read, write and plot MCU variables in real time from your *.elf file: variable import, oscilloscope-like triggers, fixed-point and enum interpretation, cursors, statistics and CSV export."
 ---
 (VariableViewer)=
 # Variable Viewer
@@ -23,18 +23,67 @@ Variable Viewer window consists of five main parts:
 (ControlPanel)=
 ## Control panel
 
-There are four buttons in the control panel:
+The control panel consists of:
 
-1. **START/STOP** button – used to start/stop data acquisition (shortcut: `Space`). The button shows the acquisition state: `STOPPED`, `RUNNING`, `WAITING FOR TARGET` (see `Wait for target` in {ref}`AcquisitionSettings`) or `ERROR`. When an error occurs, hover over the button to see the error message.
-2. **Import variables** button – used to import variables from your project and add them to the variable table.
-3. **Refresh addresses** button – used to refresh the addresses of imported variables. When the *.elf file changes, the button turns orange and the addresses are refreshed automatically.
-4. **Flash** button – flashes the firmware using the command configured in {ref}`Flashing`.
+1. **START/STOP** button – used to start/stop data acquisition (shortcut: `Space`). The button shows the acquisition state: `STOPPED`, `RUNNING`, `WAITING FOR TRIGGER` and `TRIGGERED` (see {ref}`Trigger`), `WAITING FOR TARGET` (see `Wait for target` in {ref}`AcquisitionSettings`) or `ERROR`. When an error occurs, hover over the button to see the error message.
+2. **SINGLE** button – captures the window around the next trigger, then stops the acquisition.
+3. **Trigger strip** – switches the trigger on and off and shows its condition. Click it to open the trigger menu, see {ref}`Trigger`.
+4. **Import variables** button – used to import variables from your project and add them to the variable table.
+5. **Refresh addresses** button – used to refresh the addresses of imported variables. When the *.elf file changes, the button turns orange and the addresses are refreshed automatically.
+6. **Flash** button – flashes the firmware using the command configured in {ref}`Flashing`.
 
 ```{note}
 When `Stop on *.elf change` in the {ref}`AcquisitionSettings` window is checked, the acquisition is stopped as soon as the *.elf file starts changing.
 ```
 
 The top menu bar shows the debug probe connection state - click `Connected` to disconnect the probe, or `Reset` to reset the target - and the actual sampling frequency.
+
+(Trigger)=
+## Trigger
+
+The trigger works like on an oscilloscope - instead of scrolling, the plots show the time window around an event, for example a variable crossing a level. The trigger of a sampling group is evaluated on the PC from the sampled values. It needs no changes in the firmware, but it is only as exact as the time between two samples - 1 ms at 1 kHz. To trigger on faster signals use the {ref}`Recorder`, whose trigger runs on the target.
+
+```{figure} ./images/Trigger.png
+:alt: Trigger menu of the Variable Viewer next to a curve plot showing the window around a trigger
+:width: 1000px
+:align: center
+```
+
+1. Tick the checkbox to switch the trigger on. From now on `START` shows the window around each trigger, and holds it until the next one. When the trigger is off, the plots run freely.
+2. Click the strip to open the trigger menu.
+3. Select the trigger type.
+4. Select the `Source` - any variable on a visible curve plot of the group - and set the condition.
+5. Set the time window in the `Capture` section.
+6. Click `SINGLE` to capture just one window - the acquisition stops as soon as it is complete. `SINGLE` switches the trigger on if it is off.
+7. The `T` line marks the trigger. Drag it to set how much of the window lies before the trigger. The time axis is counted from this line.
+8. The level line is shown on the plots that contain the source. Drag it to change the level.
+
+Every sampling group has its own trigger. The trigger can be switched on, off and changed also while the acquisition is running.
+
+### Trigger types
+
+| Type | Fires when | Settings |
+| --- | --- | --- |
+| `Edge` | the source crosses the `Level` | `Slope` - `Rising`, `Falling` or `Either`. `Hysteresis` - how far the source has to move back past the level before the next crossing counts. Increase it when a noisy signal triggers too often. |
+| `Window` | the source leaves or enters the band between `Low` and `High` | `Fires when` - `Leaves band` or `Enters band`. |
+| `Value` | the source `Becomes` or `Leaves` a value, or `Changes` to any other value | `Value` - useful for state machines, enums and error flags. |
+| `Pulse` | a pulse is longer (`>`) or shorter (`<`) than a limit, or its width is `inside` or `outside` two limits | `Level` at which the pulse is measured, `Polarity` - `High pulse` or `Low pulse`, and `Width`. The pulse that fired the trigger is shaded on the plots. |
+
+```{note}
+The `Edge` trigger is available in all plans, the other types need a license. The `COMMUNITY` license is free for non-commercial use - select `Help -> Community license` to apply.
+```
+
+### Capture settings
+
+- `Viewport [ms]` - width of the window shown. Changing it here gives the group its own viewport width, which overrides the default from {ref}`AcquisitionSettings` (see the group properties in {ref}`PlotGroupTree`).
+- `Position [%]` - share of the window before the trigger. The trigger can fire only after the acquisition has been running for at least this long.
+- `Holdoff [ms]` - the shortest time from the end of one window to the next trigger.
+
+While waiting, the main button shows `WAITING FOR TRIGGER` and the number of windows captured so far. If nothing is triggered, check that the level lies within the range of the signal. The samples between the windows are kept as well - after stopping, pan or zoom out to see the rest of the run.
+
+Plots with `X-axis -> Autofit` unchecked do not move to the trigger window (see {ref}`PlotCanvas`).
+
+In a recorder group the same strip sets up the trigger of the recorder, see {ref}`RecorderUsage`.
 
 (VariableTable)=
 ## Variable table 
@@ -132,6 +181,10 @@ Integer variables can be displayed as enums:
 
 Table plots display the label next to the numeric value, and the write column of an enum variable becomes a drop-down list of the labels.
 
+### Presentation section - highlighting
+
+Tick `Highlight when` to color the read value of the variable red in table plots while it meets a condition. Select the comparison (`>`, `>=`, `<`, `<=`, `==` or `!=`) and type the threshold. It is useful for limits and error flags - for example the error bit extracted above can be highlighted when it is `== 1`.
+
 (PlotGroupTree)=
 ## Plot group tree
 
@@ -174,10 +227,12 @@ There are four plot types available:
 1. `curve` - regular time based plot.
 2. `bar` - bar plot.
 3. `table` - table plot, also used to write values.
-4. `XY` - curve plot with a selectable `X-axis variable`.
+4. `XY` - plots variables against each other instead of time.
 
 Bar and XY plots are not available in recorder groups. Depending on the type, additional settings are available:
 
+- `X-axis variable` (XY) - variable used as the X axis. Type its name or click `...` to select it.
+- `Connect points` (XY) - joins consecutive samples with a line. Uncheck it to draw only the points.
 - `Secondary write` (table) - adds a second write column, useful when you need to quickly switch between two values, for example while tuning controllers.
 - `Show address` (table) - shows the address column.
 - `Sampling rate limit` (table and bar) - limits how often the variables of this plot are sampled (`Max`, `1 Hz`, `10 Hz` or `100 Hz`), leaving more bandwidth for the curve plots. It works only when the debug probe is in normal mode (not in J-Link HSS mode). Variables sampled at a limited rate are not logged.
@@ -193,11 +248,11 @@ When new plots are added they are empty. One can drag and drop the variables fro
 (PlotSettings)=
 ## Plot settings
 
-The plot settings panel provides quick-access settings for the currently selected plot. Its appearance depends on the group type - in recorder groups it additionally holds the recorder settings (see {ref}`RecorderUsage`). This panel allows you to enable cursors, open the statistics window, and manage the plot's variable list.
+The plot settings panel provides quick-access settings for the currently selected plot. It allows you to enable cursors, open the statistics window, and manage the plot's variable list.
 
 ### Cursors
 
-Cursors allow to measure signal properties like on an oscilloscope. They are available for curve and XY plots when the acquisition is stopped.
+Cursors allow to measure signal properties like on an oscilloscope. They are available for curve and XY plots, also while the acquisition is running - the cursors then keep their place on the plot and the measurements follow the incoming data.
 
 ```{figure} ./images/Cursors.png
 :alt: Curve plot with measurement cursors
@@ -212,7 +267,7 @@ Cursors allow to measure signal properties like on an oscilloscope. They are ava
 
 ### Statistics window
 
-Statistics window allows to display statistics for the currently selected curve plot when the acquisition is stopped.
+Statistics window allows to display statistics for the currently selected curve plot. During the acquisition the values are updated live.
 
 ```{figure} ./images/Statistics.png
 :alt: Statistics window for the selected curve plot
@@ -265,6 +320,8 @@ New variable value is written when the write field is focused and the enter key 
 
 Curve plot manipulation is done using mouse - drag to pan, scroll to zoom, right click to open context menu. Right click and drag allows to select a zoom window. Double left click adjusts the scale to fit the data. 
 
+During acquisition the time axis follows the viewport. Scroll over a running plot to make the viewport narrower or wider - all curve plots of the group change together. The new width is kept after the run: it replaces the `Viewport width [ms]` set in {ref}`AcquisitionSettings`, or only the group's own width if the group overrides it (see {ref}`PlotGroupTree`).
+
 ```{note}
-During acquisition the time axis follows the viewport. To zoom and pan while acquiring, uncheck `X-axis -> Autofit` in the plot context menu.
+To pan a plot or zoom it on its own while acquiring, uncheck `X-axis -> Autofit` in the plot context menu.
 ```

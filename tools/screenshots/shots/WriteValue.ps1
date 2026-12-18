@@ -2,7 +2,7 @@
 . "$PSScriptRoot\..\ShotLib.ps1"
 Use-ShotInstance
 
-Invoke-ShotClickUntil 107 721 { Test-ShotPixelLit 140 721 }    # select plot "test" in the tree
+Invoke-ShotClickUntil 107 747 { Test-ShotPixelLit 140 747 }    # select plot "test" in the tree
 Invoke-Mcp "start_acquisition" | Out-Null
 Start-Sleep -Seconds 3
 Clear-ShotHover

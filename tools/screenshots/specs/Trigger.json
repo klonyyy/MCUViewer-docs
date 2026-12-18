@@ -1,0 +1,14 @@
+{
+  "image": "raw/Trigger.png",
+  "output": "VariableViewer/images/Trigger.drawio",
+  "callouts": [
+    {"n": 1, "circle": [60, 88], "target": [36, 151]},
+    {"n": 2, "circle": [255, 88], "target": [235, 151]},
+    {"n": 3, "circle": [700, 180], "target": [530, 203]},
+    {"n": 4, "circle": [700, 245], "target": [500, 229]},
+    {"n": 5, "circle": [700, 365], "target": [480, 388]},
+    {"n": 6, "circle": [340, 86], "target": [440, 111]},
+    {"n": 7, "circle": [1040, 190], "target": [960, 215]},
+    {"n": 8, "circle": [1200, 290], "target": [1240, 376]}
+  ]
+}

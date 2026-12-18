@@ -203,6 +203,9 @@ function Start-ShotInstance([string]$Project, [string]$LicensePath = "") {
     $cfg.projects.auto_save = $true
     $cfg.eula.accepted = $true
     $cfg.license.auto_take_seat = $false
+    # the screenshots show the default settings, whatever the user has set
+    if ($cfg.ui) { $cfg.ui.scale = 1.0; $cfg.ui.floating_point_precision = 6 }
+    if ($cfg.acquisition) { $cfg.acquisition.sample_memory_limit_mb = 1024 }
     if ($LicensePath) { $cfg.license.path = $LicensePath }
     ($cfg | ConvertTo-Json -Depth 10) | Out-File -Encoding ascii (Join-Path $cfgDir "config.json")
     $bundle = Join-Path $env:APPDATA "MCUViewer\ca_bundle.pem"
@@ -295,8 +298,9 @@ function Invoke-ShotTabClick([int]$X, [int]$Y, [int]$WaitMs = 1500) {
     Start-Sleep -Milliseconds $WaitMs
 }
 
-<# .SYNOPSIS True while the Var Viewer tab is shown - its blue "Import variables" button is at 99,152. #>
-function Test-ShotVarViewerShown { $c = Get-ShotPixel 40 152; return ($c[2] -gt 100 -and $c[2] -gt $c[0] + 50) }
+<# .SYNOPSIS True while the Var Viewer tab is shown - it has a gap between the "Import variables" and "Refresh addresses"
+          buttons at 192,178, where the Trace Viewer has its full width "Flash" button. #>
+function Test-ShotVarViewerShown { $c = Get-ShotPixel 192 178; return ($c[2] -lt 80) }
 
 function Show-ShotVarViewer {
     for ($i = 0; $i -lt 4 -and -not (Test-ShotVarViewerShown); $i++) { Invoke-ShotTabClick 50 70 }
@@ -399,8 +403,8 @@ function Send-ShotKey([int]$Vk, [int]$Times = 1) {
           A single click on the tree arrow does not register through window messages - a double click on the label does.
 #>
 function Expand-ShotGroup0 {
-    for ($i = 0; $i -lt 3 -and -not (Test-ShotPixelLit 48 695); $i++) { Invoke-ShotClick 106 669 -Double -WaitMs 600 }
-    if (-not (Test-ShotPixelLit 48 695)) { throw "could not expand new group0" }
+    for ($i = 0; $i -lt 3 -and -not (Test-ShotPixelLit 48 721); $i++) { Invoke-ShotClick 106 695 -Double -WaitMs 600 }
+    if (-not (Test-ShotPixelLit 48 721)) { throw "could not expand new group0" }
 }
 
 <# .SYNOPSIS Opens Options -> Acquisition (the probe list is refreshed when it opens, so it waits a bit). #>
@@ -436,9 +440,22 @@ function Open-ShotGeneralSettings {
           The name field gets keyboard focus with a nav frame when the window opens - a click inside clears it.
 #>
 function Open-ShotVariableEdit([int]$RowY) {
-    Invoke-ShotClick 100 $RowY -Double -WaitMs 900
+    # the blue "Done" button of the window - without it the double click got lost, e.g. in a popup that was still closing
+    Invoke-ShotClickUntil 100 $RowY { Test-ShotDialogOpen } -Double
     Invoke-ShotClick 660 760 -WaitMs 500
     Clear-ShotHover
+}
+
+<# .SYNOPSIS True while the Variable Edit window is open - its "Done" button covers 600,808, which is plot area otherwise. #>
+function Test-ShotDialogOpen { $c = Get-ShotPixel 600 808; return ($c[2] -gt 90 -and $c[2] -gt $c[0] + 50) }
+
+<# .SYNOPSIS Waits until $Check returns true - the app works through queued input at its own pace (10 fps when idle). #>
+function Wait-Shot([scriptblock]$Check, [string]$What, [int]$TimeoutMs = 15000) {
+    $sw = [Diagnostics.Stopwatch]::StartNew()
+    while (-not (& $Check)) {
+        if ($sw.ElapsedMilliseconds -gt $TimeoutMs) { throw "timed out waiting for $What" }
+        Start-Sleep -Milliseconds 100
+    }
 }
 
 <#

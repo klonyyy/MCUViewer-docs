@@ -14,7 +14,7 @@ $ErrorActionPreference = "Stop"
 $repo = Resolve-Path "$PSScriptRoot\..\.."
 
 $order = @("Setup", "VarViewer", "AcquisitionSettings", "Flashing", "GeneralSettings", "AddVariable", "VariableEdit",
-           "PlotSettings", "DragNDrop", "WriteValue", "Cursors", "Statistics", "Setup", "Trace", "Recorder", "Serial",
+           "PlotSettings", "DragNDrop", "WriteValue", "Cursors", "Statistics", "Trigger", "Setup", "Trace", "Recorder", "Serial",
            "Gifs", "OpenOCD")
 
 if (-not $BuildOnly) {

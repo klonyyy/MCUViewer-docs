@@ -3,7 +3,7 @@
 . "$PSScriptRoot\..\ShotLib.ps1"
 Use-ShotInstance
 
-Invoke-ShotDrag 100 332 760 112 -Steps 12 -NoRelease -Hold 40 -WaitMs 2800
+Invoke-ShotDrag 100 358 760 112 -Steps 12 -NoRelease -Hold 40 -WaitMs 2800
 Save-Shot "DragNDrop"
 Complete-ShotDrag 760 112
 Clear-ShotHover
