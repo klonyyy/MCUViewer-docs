@@ -1,5 +1,5 @@
 ---
-description: "MCUViewer application settings: project auto save, log directory, float precision, plot export to PNG and license activation (offline, perpetual, seat-based)."
+description: "MCUViewer application settings: UI scale, project auto save, log directory, float precision, sample memory, usage statistics, plot export to PNG and license activation (offline, perpetual, seat-based)."
 ---
 (GeneralSettings)=
 # General Settings
@@ -14,16 +14,18 @@ General settings window is used to control application settings. Open by selecti
 
 ## 1. General section
 
+- `UI scale` - scale of the whole interface, from `50%` to `200%`. It is applied on top of the display scaling set in the operating system, once you release the slider.
 - `Project auto save` - select if you'd like to automatically save your project every 2 minutes.
-- `Log directory` - shows the current log directory. It can be accessed quickly by pressing `Open` button next to it. 
+- `Log directory` - shows the current log directory. It can be accessed quickly by pressing `Open` button next to it.
 - `Float precision` - change the number of decimal places used when displaying floats in plots, tables and statistics.
 - `Sample memory [MB]` - the most memory the samples of one run can take, `1024` by default and at least `256`. Once it is reached, the oldest samples are dropped from the plots. Log files keep every sample.
+- `Usage statistics` - on by default, uncheck to turn them off. MCUViewer sends them when it starts and when it closes, for example its version, the operating system, the license plan, the type of debug probe and the length of the session. Your files, project contents, variable names and data read from the target are never part of them. The full list is in the [Privacy Policy](https://mcuviewer.com/legal/privacy/).
 
 ## 2. Plot export
 
 The Plot Export section provides options for saving the current plot area as a *.png file. Plots can be saved either by navigating to `File -> Save Plots to *.png` or by using the keyboard shortcut `Ctrl+P`.
 
-By default, all plots are saved to the system’s Pictures directory. Users with an enterprise license have the option to change the `Export directory` and `File name`, or enable the `Ask for location` option to open a `Save as` dialog for each screenshot. `Increment file name` adds a number to the file name when saving multiple plots.
+By default, all plots are saved to the system’s Pictures directory. Users with an enterprise license have the option to change the `Export directory` and `File name`, or enable the `Ask for location` option to open a `Save as` dialog for each screenshot. With `Ask for location` enabled the other fields are greyed out, as the dialog replaces them. `Increment file name` adds a number to the file name when saving multiple plots.
 
 ## 3. License section
 

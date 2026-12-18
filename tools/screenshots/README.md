@@ -61,6 +61,7 @@ How the instance works:
 - Escape closes dialogs but leaves a keyboard nav frame - `Close-ShotDialog` clicks the status bar afterwards.
 - When the app is not focused it runs at 10 fps; while acquiring at 60 fps. Clicking STOP is unreliable then - use `Send-ShotKey 0x20` (Space).
 - The Hardware ID in General Settings identifies the computer - `GeneralSettings.ps1` paints it over in the raw image (`Hide-ShotRegion`), because the `.drawio` files embed the raw image.
+- `GeneralSettings.ps1` takes `GeneralSettingsOnlineLicense` only while the test seat license has a free seat (without one there is no `Take` button) and warns otherwise. There is no spec for it yet, the published image is an older one made by hand.
 - The trace SWO clock above the ST-Link's 24 MHz refuses to start; prescaler 6 gives error frames for `TraceErrors`.
 - Input is queued and worked through at the frame rate of the app, so a script that continues too early clicks into the state of the previous one. Wait for the result (`Wait-Shot`, `Invoke-ShotClickUntil`) instead of a fixed time, and look at the raw images after a run - a script that finishes is no proof of the right picture.
 - The triggers of a sampling group and of the trace cannot be set through MCP - their settings are stored in `example.mcuv`, `Trigger.ps1` and `Trace.ps1` only click `SINGLE`.

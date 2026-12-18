@@ -206,6 +206,7 @@ function Start-ShotInstance([string]$Project, [string]$LicensePath = "") {
     # the screenshots show the default settings, whatever the user has set
     if ($cfg.ui) { $cfg.ui.scale = 1.0; $cfg.ui.floating_point_precision = 6 }
     if ($cfg.acquisition) { $cfg.acquisition.sample_memory_limit_mb = 1024 }
+    if ($cfg.screenshots) { $cfg.screenshots.ask_for_location = $false }
     if ($LicensePath) { $cfg.license.path = $LicensePath }
     ($cfg | ConvertTo-Json -Depth 10) | Out-File -Encoding ascii (Join-Path $cfgDir "config.json")
     $bundle = Join-Path $env:APPDATA "MCUViewer\ca_bundle.pem"
