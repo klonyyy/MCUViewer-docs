@@ -1,10 +1,10 @@
 # Introduction 
 
 MCUViewer is a non-intrusive GUI debugging tool for microcontrollers that allows quick visualization of variable values in real-time.
-It works with STM32, RP2040 and other Arm Cortex-M microcontrollers through ST-Link, J-Link or OpenOCD-compatible probes, and with practically any MCU - for example TI C2000 - over a serial port. Besides plotting variables in the [Variable Viewer](#VariableViewer), it can display high-frequency SWO data in the [Trace Viewer](#TraceViewer) and capture very fast signals with the [Recorder](#Recorder).
+It works with STM32, RP2040 and other Arm Cortex-M microcontrollers through ST-Link, J-Link or OpenOCD-compatible probes, and with practically any MCU - for example TI C2000 - over a serial port. Besides plotting variables in the [Variable Viewer](#VariableViewer), it can display high-frequency SWO data in the [Trace Viewer](#TraceViewer) and capture very fast signals with the [Recorder](#Recorder). A [trigger](#Trigger) holds the plots around the event you are looking for, like on an oscilloscope.
 
-```{figure} ./images/VariableViewer.gif
-:alt: MCUViewer Variable Viewer plotting microcontroller variables in real time
+```{figure} ./images/VariableViewer.mp4
+:alt: MCUViewer Variable Viewer plotting microcontroller variables in real time - starting the acquisition, writing variables from the table, zooming, measuring with cursors and statistics
 :width: 1000px
 :align: center
 ```
@@ -18,6 +18,7 @@ MCUViewer can be downloaded from the [MCUViewer website](https://mcuviewer.com/#
 MCUViewer natively supports the following interfaces:
 - ST-Link
 - J-Link
+- Network probe - wireless SWD probe connected over the local network, see {ref}`NetworkProbeSettings`
 - OpenOCD-compatible probes (via GDB server; not all are fully tested)
 
 If your probe is not natively supported by MCUViewer (for example, TI C2000 probes), you can use the [Serial Driver](#SerialDriver) solution instead. This allows MCUViewer to communicate with any target device that provides a serial interface, making it a universal fallback option.
@@ -26,10 +27,10 @@ If your probe is not natively supported by MCUViewer (for example, TI C2000 prob
 
 ### Windows
 
-On Windows MCUViewer can be either installed or unpacked (portable version). Unpacking might be preferable in some cases as it does not require admin rights. 
+The downloaded *.zip file contains an installer and a portable version. The portable version might be preferable in some cases as it does not require admin rights.
 
-* Installing - download the *.zip file, unpack it, and double click the installer. Follow the instructions.
-* Unpacking - download the *.zip file, unpack it, and unpack the *.exe installer once again. Copy the unpacked folders to a preferred location. Run by double clicking the `MCUViewer.exe` file from bin directory. 
+* Installer - unpack the *.zip file and double click `MCUViewer-x.y.z-win64.exe`. Follow the instructions.
+* Portable version - unpack the *.zip file and copy the `MCUViewer-x.y.z-win64-portable` folder to a preferred location. Run by double clicking the `MCUViewer.exe` file from its `bin` directory.
 
 ```{note}
 Minimum supported version is Windows 10.
@@ -37,22 +38,24 @@ Minimum supported version is Windows 10.
 
 ### Linux
 
-MCUViewer for Linux is available as a *.deb package and as an AppImage.
+The downloaded *.zip file contains a *.deb package and an AppImage.
 
-* *.deb package - download it and install using:
+* *.deb package - install it using:
 `sudo apt install ./MCUViewer-x.y.z-Linux.deb`
-* AppImage - a single file that runs without installation on most distributions. Download it, make it executable and run it:
+* AppImage - a single file that runs without installation on most distributions. Make it executable and run it:
 `chmod +x MCUViewer-x.y.z-x86_64.AppImage && ./MCUViewer-x.y.z-x86_64.AppImage`
 
 The default *.elf parser uses the system gdb. The *.deb package installs it as a dependency - when using the AppImage please make sure it's present by typing `gdb --version` in your terminal window, or switch to the built-in DWARF parser (see {ref}`AcquisitionSettings`). 
 
+If your ST-Link is not detected, copy the files from the `udevrules` folder of the *.zip file to `/etc/udev/rules.d/`, reload the rules with `sudo udevadm control --reload-rules && sudo udevadm trigger` and reconnect the probe.
+
 ```{note}
-Minimum supported version is Ubuntu 22.04 LTS. 
+Minimum supported version is Ubuntu 22.04 LTS. On other distributions the AppImage needs glibc 2.35 or newer, for example Debian 12 or Fedora 36.
 ```
 
 ### MacOS
 
-Download the *.dmg package matching your Mac - Apple Silicon (ARM) or Intel (x86). Open it and drag and drop the MCUViewer app to Applications folder. If the application does not run due to unverified source, make sure to allow it in the security preferences (Privacy & Security -> Security -> "Open Anyway"). 
+Download the *.zip file matching your Mac - Apple Silicon (ARM) or Intel (x86) - and unpack it. Open the *.dmg file and drag and drop the MCUViewer app to Applications folder. If the application does not run due to unverified source, make sure to allow it in the security preferences (Privacy & Security -> Security -> "Open Anyway"). 
 
 ```{note}
 Minimum supported version is macOS 14 (Sonoma).
@@ -66,7 +69,7 @@ MCUViewer projects are saved as *.mcuv files (`File -> Save` / `Save As...`, or 
 ## Quick Start - Variable Viewer
 
 ```{figure} ./images/VarViewerWhite.png
-:alt: MCUViewer Variable Viewer with the variable table, plot group tree and live plots
+:alt: Connection for the Variable Viewer - the target connected to the debug probe over SWD and the probe to the PC with the *.elf file over USB
 :width: 1000px
 :align: center
 ```
@@ -80,7 +83,8 @@ Your target should be connected to the debug probe using SWDIO, SWCLK, and GND p
 3. Close the `Options->Acquisition` window and click the `Import variables` button.  
 4. Select the variables you want to visualize and click `Import`.  
 5. Drag and drop the selected variables onto a plot.  
-6. Click the large `STOPPED` button (or press `Space`) to start data acquisition.
+6. Click the large `STOPPED` button (or press `Space`) to start data acquisition.  
+7. To hold the plots around an event, switch on the {ref}`Trigger` below the button, or click `SINGLE` to capture the event once.
 
 In case of any errors make sure to visit {ref}`VariableViewer` and {ref}`FAQ`
 
@@ -88,7 +92,7 @@ In case of any errors make sure to visit {ref}`VariableViewer` and {ref}`FAQ`
 ## Quick Start - Trace Viewer
 
 ```{figure} ./images/TraceViewerWhite.png
-:alt: MCUViewer Trace Viewer showing SWO trace channels
+:alt: Connection for the Trace Viewer - the target connected to the debug probe over SWD and SWO, and the probe to the PC over USB
 :width: 1000px
 :align: center
 ```
@@ -154,7 +158,7 @@ In case of a bug, please provide the following information to make it easier to 
 4. Log file (log directory can be found in `Settings->General` window)
 5. Steps to reproduce, screenshots or videos of the issue
 
-If MCUViewer crashes, it offers to send a crash report the next time it is started. The report contains the crash details, the MCUViewer version, your OS version and an anonymous device id - sending it helps us fix the issue faster.
+If MCUViewer crashes, it offers to send a crash report the next time it is started. The report contains the crash details with a memory dump of MCUViewer, the MCUViewer version, your OS version and an anonymous device id. You can also attach the log file, the *.elf file and the project file. Sending the report helps us fix the issue faster. The [Privacy Policy](https://mcuviewer.com/legal/privacy/) describes what it can contain.
 
 
 

@@ -1,7 +1,7 @@
 # Regenerates every documentation screenshot: starts the screenshot instance, runs all shot scripts in an order
 # where each one starts from the state the previous one left, and builds the annotated images from specs/.
 #   .\All.ps1                      - everything
-#   .\All.ps1 -Only Trace,Gifs     - selected shot scripts (the instance has to be running already, or use -Start)
+#   .\All.ps1 -Only Trace,Recorder - selected shot scripts (the instance has to be running already, or use -Start)
 #   .\All.ps1 -BuildOnly           - only rebuild the images from raw/ and specs/ (no MCUViewer, no hardware)
 param(
     [string[]]$Only = @(),
@@ -15,7 +15,7 @@ $repo = Resolve-Path "$PSScriptRoot\..\.."
 
 $order = @("Setup", "VarViewer", "AcquisitionSettings", "Flashing", "GeneralSettings", "AddVariable", "VariableEdit",
            "PlotSettings", "DragNDrop", "WriteValue", "Cursors", "Statistics", "Trigger", "Setup", "Trace", "Recorder", "Serial",
-           "Gifs", "OpenOCD")
+           "OpenOCD")
 
 if (-not $BuildOnly) {
     $scripts = if ($Only.Count -gt 0) { $Only } else { $order }
