@@ -83,7 +83,7 @@ While waiting, the main button shows `WAITING FOR TRIGGER` and the number of win
 
 Plots with `X-axis -> Autofit` unchecked do not move to the trigger window (see {ref}`PlotCanvas`).
 
-In a recorder group the same strip sets up the trigger of the recorder, see {ref}`RecorderUsage`.
+In a recorder group the same strip sets up the trigger of the recorder, see {ref}`RecorderTrigger`.
 
 (VariableTable)=
 ## Variable table 

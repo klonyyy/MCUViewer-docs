@@ -453,7 +453,11 @@ function Test-ShotDialogOpen { $c = Get-ShotPixel 600 808; return ($c[2] -gt 90 
 function Wait-Shot([scriptblock]$Check, [string]$What, [int]$TimeoutMs = 15000) {
     $sw = [Diagnostics.Stopwatch]::StartNew()
     while (-not (& $Check)) {
-        if ($sw.ElapsedMilliseconds -gt $TimeoutMs) { throw "timed out waiting for $What" }
+        if ($sw.ElapsedMilliseconds -gt $TimeoutMs) {
+            $seen = Join-Path $script:ShotWorkDir "timeout.png"
+            [ShotNative]::Capture($script:ShotHwnd, $seen)
+            throw "timed out waiting for $What - the window is saved in $seen"
+        }
         Start-Sleep -Milliseconds 100
     }
 }
@@ -568,6 +572,22 @@ function Set-ShotCheckbox([int]$X, [int]$Y, [bool]$Checked) {
 
 <# .SYNOPSIS True when the pixel is brighter than the dark window background, e.g. a checked box or a highlighted row. #>
 function Test-ShotPixelLit([int]$X, [int]$Y) { $c = Get-ShotPixel $X $Y; return (($c[0] + $c[1] + $c[2]) -gt 150) }
+
+# True when any pixel of the region passes $Test, which gets @(R, G, B) - for text and curves, whose exact pixels vary.
+function Test-ShotRegion([int]$X, [int]$Y, [int]$W, [int]$H, [scriptblock]$Test) {
+    $tmp = Join-Path $script:ShotWorkDir "pixel.png"
+    [ShotNative]::Capture($script:ShotHwnd, $tmp)
+    $b = [System.Drawing.Bitmap]::FromFile($tmp)
+    try {
+        for ($px = $X; $px -lt $X + $W; $px++) {
+            for ($py = $Y; $py -lt $Y + $H; $py++) {
+                $c = $b.GetPixel($px, $py)
+                if (& $Test @([int]$c.R, [int]$c.G, [int]$c.B)) { return $true }
+            }
+        }
+        return $false
+    } finally { $b.Dispose() }
+}
 
 <#
 .SYNOPSIS Captures a sequence of frames for an animated GIF and encodes it with ffmpeg.

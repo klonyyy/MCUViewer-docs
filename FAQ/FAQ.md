@@ -76,7 +76,7 @@ If you continue to experience any of the issues listed below, please contact us 
 
 2. **The recorder module does not show any data.**
 
-   First, ensure that the recorder is detected correctly in the **Acquisition** settings window. If it is detected correctly, make sure that the mode referenced in {ref}`RecorderUsage` is set to `run` so that the trigger is not needed for acquisition.
+   First, ensure that the recorder is detected correctly in the **Acquisition** settings window. If it is detected correctly, switch the trigger off with the checkbox below the `START` button, so that the recorder does not wait for it. If the data shows up, check the source and the level of the trigger (see {ref}`RecorderTrigger`).
 
 ## Trace Viewer
 

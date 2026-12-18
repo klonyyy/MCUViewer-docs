@@ -2,12 +2,13 @@
   "image": "raw/RecorderUsage.png",
   "output": "Recorder/images/RecorderUsage.drawio",
   "callouts": [
-    {"n": 1, "circle": [640, 580], "target": [530, 669]},
-    {"n": 2, "circle": [640, 640], "target": [500, 695]},
-    {"n": 3, "circle": [640, 700], "target": [500, 721]},
-    {"n": 4, "circle": [640, 760], "target": [500, 747]},
-    {"n": 5, "circle": [640, 820], "target": [500, 773]},
-    {"n": 6, "circle": [1200, 360], "target": [1150, 442]},
-    {"n": 7, "circle": [740, 280], "target": [702, 340]}
+    {"n": 1, "circle": [60, 88], "target": [36, 151]},
+    {"n": 2, "circle": [255, 88], "target": [235, 151]},
+    {"n": 3, "circle": [640, 150], "target": [500, 203]},
+    {"n": 4, "circle": [640, 220], "targets": [[530, 229], [500, 255]]},
+    {"n": 5, "circle": [640, 300], "target": [480, 336]},
+    {"n": 6, "circle": [340, 86], "target": [440, 111]},
+    {"n": 7, "circle": [790, 190], "target": [748, 215]},
+    {"n": 8, "circle": [1200, 356], "target": [1240, 442]}
   ]
 }

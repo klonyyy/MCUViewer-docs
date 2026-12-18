@@ -11,7 +11,7 @@ https://docs.mcuviewer.com by `.github/workflows/deploy.yml` on push to `main`. 
 | `Introduction/` | `cmake/modules/PostBuildAndPackaging.cmake`, `.github/workflows/build_*.yaml` (packages, min OS versions) |
 | `VariableViewer/` | `src/Gui/Gui.cpp`, `GuiPlotsTree.cpp`, `GuiVariableTableWindow.hpp`, `GuiVariableEditWindow.hpp`, `GuiPlotEdit.hpp`, `GuiGroupEdit.hpp`, `GuiStatisticsWindow.hpp`, `GuiTriggerStrip.cpp`, `Common/PlotContextMenu.cpp`, `Common/CursorRenderer.cpp`, `Common/TriggerOverlay.cpp`, `PlotCanvas/`; trigger behaviour in `src/Core/DataHandler/TriggerEngine.cpp` |
 | `TraceViewer/` | `src/Gui/GuiSwoControl.cpp`, `GuiSwoPlots.cpp`, trace part of `GuiAcqusition.cpp` |
-| `Recorder/` | `src/Gui/GuiPlotsTree.cpp` (`drawRecorderRunMode`), `drawRecorder` in `GuiAcqusition.cpp`, `srcTarget/Recorder` |
+| `Recorder/` | `drawRecorderMenu` in `src/Gui/GuiTriggerStrip.cpp`, `drawRecorderTrigger` in `PlotCanvas/PlotCanvasPlots.cpp`, `drawRecorder` in `GuiAcqusition.cpp`, behaviour in `src/Core/Recorder/Recorder.hpp`, `srcTarget/Recorder` |
 | `SerialDriver/` | `drawDebugProbeSettingsSerial` in `GuiAcqusition.cpp`, `srcTarget/SerialDriver` |
 | `AcquisitionSettings/` | `src/Gui/GuiAcqusition.cpp`, probe names in `src/Core/MemoryReader/IDebugProbe.hpp` |
 | `Flashing/` | `src/Gui/Flashing/FlashingWindow.hpp`, `drawFlashButton` / `drawFlashOutputPopup` in `Gui.cpp` |

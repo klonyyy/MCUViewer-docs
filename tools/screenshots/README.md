@@ -68,4 +68,6 @@ How the instance works:
 - The MCP server drops idle sessions; `Invoke-Mcp` reconnects.
 - draw.io is started with `ELECTRON_RUN_AS_NODE` removed, which the VS Code terminal sets.
 
+`Recorder/images/RecorderDemo.mp4` is recorded by hand, no script makes it. A video in a `{figure}` plays by itself, muted and looped, and is several times smaller than the same GIF.
+
 Not covered (need other hardware or old setups): `Examples/C2000/*`, `Examples/GDBServer/*`, `SerialDriver/images/Setup.png`, `Profiling*.png`, `Speedup.gif`, `SerialDriverDetected.png`, `GeneralSettingsOnlineLicense.png` (needs a free seat on the test seat license).
