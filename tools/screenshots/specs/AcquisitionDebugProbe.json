@@ -1,0 +1,15 @@
+{
+  "image": "raw/AcquisitionJlink.png",
+  "output": "AcquisitionSettings/images/AcquisitionDebugProbe.drawio",
+  "callouts": [
+    {"n": 1, "circle": [60, 281], "target": [216, 430]},
+    {"n": 2, "circle": [60, 338], "target": [216, 456]},
+    {"n": 3, "circle": [60, 395], "target": [216, 482]},
+    {"n": 4, "circle": [60, 452], "target": [216, 508]},
+    {"n": 5, "circle": [60, 509], "target": [216, 534]},
+    {"n": 6, "circle": [60, 566], "target": [216, 560]},
+    {"n": 7, "circle": [60, 623], "target": [216, 586]},
+    {"n": 8, "circle": [60, 680], "target": [216, 612]},
+    {"n": 9, "circle": [60, 737], "target": [216, 638]}
+  ]
+}

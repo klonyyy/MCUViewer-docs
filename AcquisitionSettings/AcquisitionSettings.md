@@ -1,5 +1,5 @@
 ---
-description: "Configure acquisition in MCUViewer: *.elf file, sampling rate, debug probe (ST-Link, J-Link, GDB server or serial), recorder, logging and advanced options."
+description: "Configure acquisition in MCUViewer: *.elf file, sampling rate, debug probe (ST-Link, J-Link, network probe, GDB server or serial), recorder, logging and advanced options."
 ---
 (AcquisitionSettings)=
 # Acquisition Settings
@@ -18,9 +18,9 @@ The general section holds general settings for the acquisition.
 2. `Relative *.elf path` - check if you'd like to save the *.elf path in your project file as relative to the project file. This can be useful when you share your project with others.
 3. `Stop on *.elf change` - if checked the acquisition will be stopped as soon as the *.elf file starts changing (whenever you recompile). The variable addresses are refreshed automatically once the new file is written.
 4. `Sampling [Hz]` - default sampling frequency in Hz. Depending on your debug probe setup this can be reached or not. Each sampling group can override it - see {ref}`PlotGroupTree`.
-5. `Viewport width [ms]` - default width of the plot viewport in milliseconds during acquisition. It can be overridden per group as well.
+5. `Viewport width [ms]` - default width of the time window shown on the curve plots during acquisition and around a {ref}`Trigger`. It can be overridden per group as well. Scrolling over a running plot also changes it.
 
-All samples of an acquisition run are kept, so after stopping you can pan and zoom through the whole run. To stream the data to a file use {ref}`Logging`.
+All samples of an acquisition run are kept, so after stopping you can pan and zoom through the whole run. Only in very long runs the oldest samples are dropped from the plots, once they take more memory than set in `Sample memory [MB]` in {ref}`GeneralSettings`. To keep every sample, stream the data to a file - see {ref}`Logging`.
 
 ```{figure} ./images/AcquisitionGeneral.png
 :alt: General section of the MCUViewer Acquisition Settings window with the *.elf file and sampling frequency
@@ -37,8 +37,9 @@ The debug probe section holds settings for the debug probe. The following debug 
 - `JLINK` - SEGGER J-Link. Requires the [J-Link software pack](https://www.segger.com/downloads/jlink/).
 - `GDBSERVER` - any probe that can be accessed through a GDB server, for example OpenOCD. See the next section.
 - `SERIAL` - serial port connection, see {ref}`SerialDriver`.
+- `NETWORK PROBE` - wireless SWD probe connected over the local network, see {ref}`NetworkProbeSettings`.
 
-The window below presents J-Link settings, as ST-Link setup is more straightforward.
+The window below presents J-Link settings, as ST-Link setup is more straightforward. The J-Link in the picture is connected over TCP/IP.
 
 1. `Debug probe` - select the debug probe you are using.
 2. `Connection` (J-Link only) - select connection type USB or TCP/IP.
@@ -51,7 +52,7 @@ The window below presents J-Link settings, as ST-Link setup is more straightforw
 9. `Wait for target` - if checked, after pressing `START` MCUViewer keeps retrying until the debug probe and the target are connected instead of failing immediately. The main button shows `WAITING FOR TARGET` in the meantime. Useful when the target is powered on or plugged in after starting the acquisition.
 
 ```{figure} ./images/AcquisitionDebugProbe.png
-:alt: Debug probe section of the Acquisition Settings window with the probe type, serial number and SWD speed
+:alt: Debug probe section of the Acquisition Settings window with the settings of a J-Link connected over TCP/IP
 :width: 1000px
 :align: center
 ```
@@ -64,6 +65,19 @@ This probe type uses the STM32CubeProgrammer API library instead of the built-in
 - `API library status` - shows `FOUND` when the library can be loaded, otherwise the reason why it cannot.
 
 The serial number list and SWD speed are available once the library is found. The `Keep connection` option is not available for this probe.
+
+(NetworkProbeSettings)=
+### NETWORK PROBE
+
+The `NETWORK PROBE` samples the variables on its own and streams them to MCUViewer, so the delay of the network does not limit the sampling frequency. It can also receive the trace for the {ref}`TraceViewer` - select it as the trace probe in {ref}`TraceAcquisitionSettings`.
+
+- `Probe` - list of the probes found on the local network. Selecting a probe fills in its address and port. The search starts when the window is opened, use the refresh button to repeat it. If there are several probes, click the button next to the list to blink the white LED of the selected one.
+- `Address` - IP address or host name of the probe. Type it if the probe is in another subnet, because the search does not reach it there.
+- `Port` - `2023` by default.
+
+`SWD speed [kHz]`, `Keep connection` and `Wait for target` work as described above.
+
+A probe selected from the list is recognized also after it gets another IP address - MCUViewer updates the address when the search finds it. When the address is typed by hand it is not changed automatically.
 
 ## GDB server probe section
 

@@ -65,6 +65,7 @@ How the instance works:
 - Input is queued and worked through at the frame rate of the app, so a script that continues too early clicks into the state of the previous one. Wait for the result (`Wait-Shot`, `Invoke-ShotClickUntil`) instead of a fixed time, and look at the raw images after a run - a script that finishes is no proof of the right picture.
 - The triggers of a sampling group and of the trace cannot be set through MCP - their settings are stored in `example.mcuv`, `Trigger.ps1` and `Trace.ps1` only click `SINGLE`.
 - Only one program can use the ST-Link: another MCUViewer keeps it connected after a run too. Refreshing the probe list then saves `No debug probes found!` as the probe serial number in `example.mcuv` - do not commit that.
+- `AcquisitionJlink` needs no J-Link: over TCP/IP the serial number is a text field. Over USB without a J-Link the list would be empty with a red frame.
 - Variables added through MCP get random colours.
 - The MCP server drops idle sessions; `Invoke-Mcp` reconnects.
 - draw.io is started with `ELECTRON_RUN_AS_NODE` removed, which the VS Code terminal sets.

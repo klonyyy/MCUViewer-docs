@@ -17,6 +17,7 @@ General settings window is used to control application settings. Open by selecti
 - `Project auto save` - select if you'd like to automatically save your project every 2 minutes.
 - `Log directory` - shows the current log directory. It can be accessed quickly by pressing `Open` button next to it. 
 - `Float precision` - change the number of decimal places used when displaying floats in plots, tables and statistics.
+- `Sample memory [MB]` - the most memory the samples of one run can take, `1024` by default and at least `256`. Once it is reached, the oldest samples are dropped from the plots. Log files keep every sample.
 
 ## 2. Plot export
 

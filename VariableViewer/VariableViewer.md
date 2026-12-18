@@ -235,7 +235,7 @@ Bar and XY plots are not available in recorder groups. Depending on the type, ad
 - `Connect points` (XY) - joins consecutive samples with a line. Uncheck it to draw only the points.
 - `Secondary write` (table) - adds a second write column, useful when you need to quickly switch between two values, for example while tuning controllers.
 - `Show address` (table) - shows the address column.
-- `Sampling rate limit` (table and bar) - limits how often the variables of this plot are sampled (`Max`, `1 Hz`, `10 Hz` or `100 Hz`), leaving more bandwidth for the curve plots. It works only when the debug probe is in normal mode (not in J-Link HSS mode). Variables sampled at a limited rate are not logged.
+- `Sampling rate limit` (table and bar) - limits how often the variables of this plot are sampled (`Max`, `1 Hz`, `10 Hz` or `100 Hz`), leaving more bandwidth for the curve plots. It works only when the debug probe is in normal mode (not in J-Link HSS mode or with the `NETWORK PROBE`). Variables sampled at a limited rate are not logged.
 
 When new plots are added they are empty. One can drag and drop the variables from the variable table onto a plot (or onto the plot variable list) to add them.
 

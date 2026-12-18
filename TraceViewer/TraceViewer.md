@@ -152,7 +152,7 @@ Each channel can additionally display a statistics window and cursors (`X` for d
 
 Channels canvas is where all plots are drawn. The same plot manipulation rules apply as in {ref}`VariableViewer`, with the exception that there is only one plot type - curve - and that the time axis of all channels is linked. Right-click an analog channel to set its Y-axis range (`Autofit`, `Autofit once` or `Manual limits`).
 
-Scroll over a running plot to change the viewport width of all channels. This changes the `Viewport width [ms]` in {ref}`TraceAcquisitionSettings`. After the trace is stopped, the whole run is available - scroll to zoom and drag to move along the time axis.
+Scroll over a running plot to change the viewport width of all channels. This changes the `Viewport width [ms]` in {ref}`TraceAcquisitionSettings`. After the trace is stopped, the whole run is available - scroll to zoom and drag to move along the time axis. Only in very long runs the oldest data is dropped (see `Sample memory [MB]` in {ref}`GeneralSettings`).
 
 (TraceAcquisitionSettings)=
 ## Trace acquisition settings
