@@ -1,0 +1,14 @@
+{
+  "image": "raw/TraceTrigger.png",
+  "output": "TraceViewer/images/TraceTrigger.drawio",
+  "callouts": [
+    {"n": 1, "circle": [60, 88], "target": [36, 151]},
+    {"n": 2, "circle": [255, 88], "target": [268, 151]},
+    {"n": 3, "circle": [640, 130], "target": [544, 203]},
+    {"n": 4, "circle": [640, 200], "target": [553, 229]},
+    {"n": 5, "circle": [640, 340], "target": [480, 388]},
+    {"n": 6, "circle": [340, 86], "target": [440, 111]},
+    {"n": 7, "circle": [1040, 190], "target": [960, 215]},
+    {"n": 8, "circle": [1200, 760], "target": [1240, 850]}
+  ]
+}

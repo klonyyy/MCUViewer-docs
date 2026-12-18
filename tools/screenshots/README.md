@@ -63,7 +63,8 @@ How the instance works:
 - The Hardware ID in General Settings identifies the computer - `GeneralSettings.ps1` paints it over in the raw image (`Hide-ShotRegion`), because the `.drawio` files embed the raw image.
 - The trace SWO clock above the ST-Link's 24 MHz refuses to start; prescaler 6 gives error frames for `TraceErrors`.
 - Input is queued and worked through at the frame rate of the app, so a script that continues too early clicks into the state of the previous one. Wait for the result (`Wait-Shot`, `Invoke-ShotClickUntil`) instead of a fixed time, and look at the raw images after a run - a script that finishes is no proof of the right picture.
-- The trigger of a sampling group cannot be set through MCP - its source and level are stored in `example.mcuv`, `Trigger.ps1` only clicks `SINGLE`.
+- The triggers of a sampling group and of the trace cannot be set through MCP - their settings are stored in `example.mcuv`, `Trigger.ps1` and `Trace.ps1` only click `SINGLE`.
+- Only one program can use the ST-Link: another MCUViewer keeps it connected after a run too. Refreshing the probe list then saves `No debug probes found!` as the probe serial number in `example.mcuv` - do not commit that.
 - Variables added through MCP get random colours.
 - The MCP server drops idle sessions; `Invoke-Mcp` reconnects.
 - draw.io is started with `ELECTRON_RUN_AS_NODE` removed, which the VS Code terminal sets.

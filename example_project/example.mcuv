@@ -24,6 +24,12 @@
   "trace": {
     "core_frequency_khz": 150000,
     "viewport_width_ms": 80.0,
+    "trigger": {
+      "type": "pulse_width",
+      "source": "CH4",
+      "level": 0.0,
+      "width_min_s": 0.005
+    },
     "probe": {
       "device": "STM32G474CB"
     },

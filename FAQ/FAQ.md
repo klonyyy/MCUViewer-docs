@@ -94,7 +94,7 @@ If you continue to experience any of the issues listed below, please contact us 
 
 4. **I get a lot of delayed frames and yellow markers on the plots.**
 
-   Most likely, you're reaching the bandwidth limit of your probe. You can try reducing the prescaler, as long as there are no error frames.
+   Most likely, there is too much data for the SWO line. Disable the channels you do not need or write to them less often. You can also try reducing the prescaler, as long as there are no error frames. When more than 100 delayed timestamp 3 frames come within a second, the trace stops with a `Too many delayed timestamp 3 frames!` message (see [Trace Viewer indicators](#Indicators)).
 
 
 ## General
