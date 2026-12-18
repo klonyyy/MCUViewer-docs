@@ -14,8 +14,9 @@ If you continue to experience any of the issues listed below, please contact us 
    1. Limitation on simultaneously sampled variables
    2. Limitation on Recorder variables
    3. Limitation on Trace channels
-   4. Limitation on screenshots 
-   5. No official support in case of issues or setup problems
+   4. Limitation on trigger types - only `Edge` in the Variable Viewer, `Edge` and `Pulse` in the Trace Viewer
+   5. Limitation on screenshots 
+   6. No official support in case of issues or setup problems
 
    The `COMMUNITY` plan is a non-commercial license without the limitations of the free plan. For commercial use `ENTERPRISE` license (offline or seat-based) and `PERPETUAL` license (bound to one computer, never expire, cover the updates released until the date given in the license) are available. The current plan is shown in the window title and in `Settings -> General`. Please see the [MCUViewer website](https://mcuviewer.com) or contact us at contact@mcuviewer.com to learn more about licensing terms. 
 
@@ -35,19 +36,19 @@ If you continue to experience any of the issues listed below, please contact us 
 
 2. **I'm using a JLink probe and my target resets each time I start the acquisition.**
 
-   Make sure that the JLink probe SWD speed is not set to too high of a value. Try lower speeds and ensure that the "keep connection" option in the Acquisition window is checked.
+   Make sure that the JLink probe SWD speed is not set to too high of a value. Try lower speeds and ensure that the `Keep connection` option in the Acquisition window is checked.
 
 3. **I'm using a JLink probe and my target seems to halt for a few milliseconds each time I start the acquisition.**
 
-   Try selecting a generic device (e.g., Cortex-M4 instead of STM32G474) and ensure that the "keep connection" option in the Acquisition window is checked.
+   Try selecting a generic device (e.g., Cortex-M4 instead of STM32G474) and ensure that the `Keep connection` option in the Acquisition window is checked.
 
 4. **The sampling frequency set in the Acquisition window is not reached.**
 
    If possible, try selecting a higher SWD speed. If that's not possible, you can lower the sampling frequency or switch to the recorder module for high-frequency signals.
 
-5. **I get "Could not connect to JLink error".**
+5. **I get a "Could not connect to the selected J-Link over USB" error.**
 
-   Make sure you have installed the [JLink software pack](https://www.segger.com/downloads/jlink/).
+   Make sure the probe is connected, is not used by another program, and that you have installed the [JLink software pack](https://www.segger.com/downloads/jlink/).
 
 6. <b>I get "Update error. Please check the *.elf file path and parser settings!".</b>
 
@@ -109,11 +110,11 @@ If you continue to experience any of the issues listed below, please contact us 
 
 3. **I'm using probe X and MCU Y. Is it supported by MCUViewer?**
 
-   Currently MCUViewer is natively compatible with JLink and STLink probes. If you're using a different probe please use the GDBSERVER probe setup described in the {ref}`AcquisitionSettings` page. In case you're using a less popular MCU the [Serial Driver](#SerialDriver) might be the best option.
+   MCUViewer is natively compatible with JLink and STLink probes, and with the wireless network probe (see {ref}`NetworkProbeSettings`). If you're using a different probe please use the GDBSERVER probe setup described in the {ref}`AcquisitionSettings` page. In case you're using a less popular MCU the [Serial Driver](#SerialDriver) might be the best option.
 
 4. **How do I open a project from an older MCUViewer version?**
 
-   Open the *.mcuvproj file with `File -> Open`. MCUViewer 1.3.0 converts it to the new *.mcuv format and saves it next to the original file, which stays untouched. When a project saved by a newer MCUViewer version is opened, settings unknown to the current version would be dropped on save, so autosave is turned off for this project until you save it manually.
+   Open the *.mcuvproj file with `File -> Open`. MCUViewer 1.3.0 and newer converts it to the *.mcuv format and saves it next to the original file, which stays untouched. When a project saved by a newer MCUViewer version is opened, settings unknown to the current version would be dropped on save, so autosave is turned off for this project until you save it manually.
 
 ## Known issues and limitations
 
