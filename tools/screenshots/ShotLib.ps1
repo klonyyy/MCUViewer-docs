@@ -3,7 +3,8 @@
 # The instance runs with its own %APPDATA% (so the user's config, recent projects and layout are never
 # touched), sits outside of the visible desktop (so the real mouse cursor never reaches it) and is
 # driven through window messages and the built-in MCP server. All coordinates passed to the functions
-# below are screenshot coordinates - pixels of the captured 1326x1032 image, title bar included.
+# below are screenshot coordinates - pixels of the whole 1326x1032 window, title bar included. Save-Shot
+# keeps only the client area (or a cropped dialog) in raw/, so specs/ use pixels of the raw image.
 #
 # Usage: . .\ShotLib.ps1 ; Use-ShotInstance (or Start-ShotInstance) ; Invoke-ShotClick 75 42 ; Save-Shot name
 
@@ -40,6 +41,7 @@ public static class ShotNative
     [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr hWnd);
     [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr hWnd, out RECT r);
     [DllImport("user32.dll")] static extern bool ClientToScreen(IntPtr hWnd, ref POINT p);
+    [DllImport("user32.dll")] static extern bool GetClientRect(IntPtr hWnd, out RECT r);
     [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr hWnd, IntPtr after, int x, int y, int w, int h, uint flags);
     [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr hWnd, int cmd);
     [DllImport("user32.dll")] static extern bool PrintWindow(IntPtr hWnd, IntPtr hdc, uint flags);
@@ -85,6 +87,13 @@ public static class ShotNative
 
     public static POINT FrameOrigin(IntPtr h) { RECT f = FrameBounds(h); return new POINT { X = f.Left, Y = f.Top }; }
 
+    /* client area in screenshot coordinates - the captured frame without the title bar and the border of Windows */
+    public static Rectangle ClientArea(IntPtr h)
+    {
+        POINT o = ClientOffset(h); RECT c; GetClientRect(h, out c);
+        return new Rectangle(o.X, o.Y, c.Right - c.Left, c.Bottom - c.Top);
+    }
+
     /* sizes the window so that its visible frame is exactly w x h, placed at x,y */
     [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr hWnd);
 
@@ -115,6 +124,38 @@ public static class ShotNative
             var crop = new Rectangle(fr.Left - wr.Left, fr.Top - wr.Top, fr.Right - fr.Left, fr.Bottom - fr.Top);
             using (var outBmp = full.Clone(crop, PixelFormat.Format24bppRgb))
                 outBmp.Save(path, ImageFormat.Png);
+        }
+    }
+
+    /* saves the part r of the image src as dst - both may be the same file */
+    public static void Crop(string src, string dst, Rectangle r)
+    {
+        Bitmap part;
+        using (var full = new Bitmap(src)) part = full.Clone(r, PixelFormat.Format24bppRgb);
+        using (part) part.Save(dst, ImageFormat.Png);
+    }
+
+    /* bounding box of the pixels that are not fully transparent - an export of draw.io without the margin it leaves
+       around the diagram. opaque: no pixel inside the box is transparent (no annotation sticks out of the screenshot) */
+    public static Rectangle OpaqueBounds(string path, out bool opaque)
+    {
+        using (var img = new Bitmap(path))
+        {
+            int w = img.Width, h = img.Height;
+            var data = img.LockBits(new Rectangle(0, 0, w, h), ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
+            var px = new byte[data.Stride * h];
+            Marshal.Copy(data.Scan0, px, 0, px.Length);
+            img.UnlockBits(data);
+            int l = w, t = h, r = -1, b = -1;
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                    if (px[y * data.Stride + x * 4 + 3] != 0) { l = Math.Min(l, x); r = Math.Max(r, x); t = Math.Min(t, y); b = Math.Max(b, y); }
+            opaque = r >= 0;
+            if (r < 0) return new Rectangle(0, 0, w, h);
+            for (int y = t; y <= b && opaque; y++)
+                for (int x = l; x <= r; x++)
+                    if (px[y * data.Stride + x * 4 + 3] != 255) { opaque = false; break; }
+            return new Rectangle(l, t, r - l + 1, b - t + 1);
         }
     }
 
@@ -479,29 +520,33 @@ function Clear-ShotHover { Invoke-ShotHover 1320 1028 -Hold 2 }
 
 # ---------------------------------------------------------------- capture
 
+<# .SYNOPSIS Captures the whole window, title bar included, into the work directory and returns the path. #>
+function Save-ShotFrame {
+    $f = [ShotNative]::FrameBounds($script:ShotHwnd)
+    if (($f.Right - $f.Left) -ne $script:ShotWidth -or ($f.Bottom - $f.Top) -ne $script:ShotHeight) { throw "Window is not ${script:ShotWidth}x${script:ShotHeight} - was it minimized? Run Restore-ShotWindow and repeat the shot." }
+    $path = Join-Path $script:ShotWorkDir "frame.png"
+    [ShotNative]::Capture($script:ShotHwnd, $path)
+    return $path
+}
+
 <#
-.SYNOPSIS Captures the window into raw/<Name>.png. -Crop x,y,w,h keeps only a part of it (e.g. a dialog).
+.SYNOPSIS Captures the window into raw/<Name>.png - only its client area, without the title bar and the border of
+          Windows, which look out of place on the dark theme of the site. -Crop x,y,w,h (screenshot coordinates) keeps
+          only a part of it instead (e.g. a dialog). -From takes a frame captured before by Save-ShotFrame.
 #>
-function Save-Shot([string]$Name, [int[]]$Crop = $null, [switch]$FromFile) {
+function Save-Shot([string]$Name, [int[]]$Crop = $null, [string]$From = "") {
     New-Item -ItemType Directory -Force $script:ShotRawDir | Out-Null
     $path = Join-Path $script:ShotRawDir "$Name.png"
-    if (-not $FromFile) {
-        $f = [ShotNative]::FrameBounds($script:ShotHwnd)
-        if (($f.Right - $f.Left) -ne $script:ShotWidth -or ($f.Bottom - $f.Top) -ne $script:ShotHeight) { throw "Window is not ${script:ShotWidth}x${script:ShotHeight} - was it minimized? Run Restore-ShotWindow and repeat the shot." }
-        [ShotNative]::Capture($script:ShotHwnd, $path)
-    }
-    if ($Crop) {
-        $full = [System.Drawing.Bitmap]::FromFile($path)
-        try { $part = $full.Clone((New-Object System.Drawing.Rectangle $Crop[0], $Crop[1], $Crop[2], $Crop[3]), $full.PixelFormat) }
-        finally { $full.Dispose() }
-        $part.Save($path, [System.Drawing.Imaging.ImageFormat]::Png); $part.Dispose()
-    }
+    if (-not $From) { $From = Save-ShotFrame }
+    $rect = if ($Crop) { New-Object System.Drawing.Rectangle $Crop[0], $Crop[1], $Crop[2], $Crop[3] } else { [ShotNative]::ClientArea($script:ShotHwnd) }
+    [ShotNative]::Crop($From, $path, $rect)
     return $path
 }
 
 <#
 .SYNOPSIS Overwrites a part of a raw screenshot (e.g. the Hardware ID of this computer) with a solid color and an
           optional placeholder text. Done on the PNG itself, because the .drawio files embed the raw image.
+          X,Y are pixels of the raw image, not screenshot coordinates.
 #>
 function Hide-ShotRegion([string]$Name, [int]$X, [int]$Y, [int]$W, [int]$H, [string]$Color = "#233550", [string]$Text = "") {
     $path = Join-Path $script:ShotRawDir "$Name.png"
@@ -537,11 +582,11 @@ function Save-ShotWhen([string]$Name, [int]$X, [int]$Y, [scriptblock]$Test, [scr
     for ($i = 0; $i -lt 5; $i++) {
         & $Action
         for ($j = 0; $j -lt 10; $j++) {
-            # the pixel is checked on the captured image itself, so the state cannot change in between
-            $path = Save-Shot $Name
-            $b = [System.Drawing.Bitmap]::FromFile($path)
+            # the pixel is checked on the captured frame itself, so the state cannot change in between
+            $frame = Save-ShotFrame
+            $b = [System.Drawing.Bitmap]::FromFile($frame)
             try { $c = $b.GetPixel($X, $Y); $last = @([int]$c.R, [int]$c.G, [int]$c.B) } finally { $b.Dispose() }
-            if (& $Test $last) { return Save-Shot $Name -Crop $Crop -FromFile }
+            if (& $Test $last) { return Save-Shot $Name -Crop $Crop -From $frame }
             Start-Sleep -Milliseconds 80
         }
     }
@@ -591,7 +636,8 @@ function Test-ShotRegion([int]$X, [int]$Y, [int]$W, [int]$H, [scriptblock]$Test)
 }
 
 <#
-.SYNOPSIS Captures a sequence of frames for an animated GIF and encodes it with ffmpeg.
+.SYNOPSIS Captures a sequence of frames for an animated GIF and encodes it with ffmpeg - like Save-Shot, only the
+          client area of the window.
 .PARAMETER Width  Width of the GIF in pixels (the docs show images at 1000 px).
 #>
 function Save-ShotGif([string]$OutPath, [double]$Seconds = 6, [int]$Fps = 12, [int]$Width = 1000, [hashtable]$Actions = @{}) {
@@ -609,7 +655,8 @@ function Save-ShotGif([string]$OutPath, [double]$Seconds = 6, [int]$Fps = 12, [i
         if ($wait -gt 0) { Start-Sleep -Milliseconds $wait }
     }
     $realFps = [Math]::Round($frames / ($sw.ElapsedMilliseconds / 1000.0), 2)
-    $filter = "scale=${Width}:-1:flags=lanczos,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle"
+    $r = [ShotNative]::ClientArea($script:ShotHwnd)
+    $filter = "crop=$($r.Width):$($r.Height):$($r.X):$($r.Y),scale=${Width}:-1:flags=lanczos,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle"
     & ffmpeg -y -loglevel error -framerate $realFps -i (Join-Path $dir "f%04d.png") -filter_complex $filter -loop 0 $OutPath
     "gif: $OutPath ($frames frames, $realFps fps)"
 }
@@ -617,7 +664,10 @@ function Save-ShotGif([string]$OutPath, [double]$Seconds = 6, [int]$Fps = 12, [i
 # ---------------------------------------------------------------- annotation
 
 <#
-.SYNOPSIS Builds the annotated .drawio of a spec from specs/ and exports it to the PNG used by the docs.
+.SYNOPSIS Builds the annotated .drawio of a spec from specs/ and exports it to the PNG used by the docs. draw.io
+          leaves a margin of a few pixels around the diagram, which would show as a white frame on the dark theme of
+          the site - so it exports with a transparent background and ffmpeg crops that away (and compresses the PNG
+          about a third better than draw.io).
 #>
 function Build-ShotAnnotation([string]$Spec) {
     $specPath = if ($Spec.EndsWith(".json")) { $Spec } else { Join-Path $script:ShotRoot "specs\$Spec.json" }
@@ -626,13 +676,21 @@ function Build-ShotAnnotation([string]$Spec) {
     $drawio = ($out | Select-Object -Last 1).Trim()
     if ($drawio.EndsWith(".png")) { return $drawio }
     $png = [IO.Path]::ChangeExtension($drawio, ".png")
+    New-Item -ItemType Directory -Force $script:ShotWorkDir | Out-Null
+    $export = Join-Path $script:ShotWorkDir "export.png"
     # draw.io is an Electron app; the VS Code terminal sets ELECTRON_RUN_AS_NODE, which makes it start as plain node
     $saved = $env:ELECTRON_RUN_AS_NODE
     Remove-Item Env:ELECTRON_RUN_AS_NODE -ErrorAction SilentlyContinue
     try {
-        $p = Start-Process -FilePath "C:\Program Files\draw.io\draw.io.exe" -ArgumentList "-x -f png -s 2 -o `"$png`" `"$drawio`"" -Wait -PassThru -WindowStyle Hidden
+        $p = Start-Process -FilePath "C:\Program Files\draw.io\draw.io.exe" -ArgumentList "-x -f png -s 2 -t -o `"$export`" `"$drawio`"" -Wait -PassThru -WindowStyle Hidden
     } finally { if ($saved) { $env:ELECTRON_RUN_AS_NODE = $saved } }
     if ($p.ExitCode -ne 0) { throw "draw.io export failed ($($p.ExitCode))" }
+    $opaque = $false
+    $r = [ShotNative]::OpaqueBounds($export, [ref]$opaque)
+    # without transparent pixels left the alpha channel is dropped
+    $format = if ($opaque) { @("-pix_fmt", "rgb24") } else { @() }
+    & ffmpeg -y -loglevel error -i $export -vf "crop=$($r.Width):$($r.Height):$($r.X):$($r.Y)" @format -pred mixed -compression_level 9 $png
+    if ($LASTEXITCODE -ne 0) { throw "ffmpeg failed to crop $export" }
     return $png
 }
 

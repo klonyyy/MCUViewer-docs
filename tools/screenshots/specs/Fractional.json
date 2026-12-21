@@ -2,10 +2,10 @@
   "image": "raw/Fractional.png",
   "output": "VariableViewer/images/Fractional.drawio",
   "callouts": [
-    {"n": 1, "circle": [190, 444], "target": [150, 410]},
-    {"n": 2, "circle": [1080, 330], "target": [700, 360]},
-    {"n": 3, "circle": [1080, 625], "target": [700, 662]},
-    {"n": 4, "circle": [1080, 685], "target": [700, 688]},
-    {"n": 5, "circle": [1080, 745], "target": [700, 714]}
+    {"n": 1, "circle": [189, 413], "target": [149, 379]},
+    {"n": 2, "circle": [1079, 299], "target": [699, 329]},
+    {"n": 3, "circle": [1079, 594], "target": [699, 631]},
+    {"n": 4, "circle": [1079, 654], "target": [699, 657]},
+    {"n": 5, "circle": [1079, 714], "target": [699, 683]}
   ]
 }

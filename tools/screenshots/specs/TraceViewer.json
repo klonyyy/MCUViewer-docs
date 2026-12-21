@@ -2,9 +2,9 @@
   "image": "raw/TraceViewer.png",
   "output": "TraceViewer/images/TraceViewer.drawio",
   "callouts": [
-    {"n": 1, "circle": [340, 232]},
-    {"n": 2, "circle": [340, 430]},
-    {"n": 3, "circle": [340, 780]},
-    {"n": 4, "circle": [930, 520]}
+    {"n": 1, "circle": [339, 201]},
+    {"n": 2, "circle": [339, 399]},
+    {"n": 3, "circle": [339, 749]},
+    {"n": 4, "circle": [929, 489]}
   ]
 }

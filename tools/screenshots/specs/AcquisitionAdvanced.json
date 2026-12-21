@@ -2,8 +2,8 @@
   "image": "raw/AcquisitionSettings.png",
   "output": "AcquisitionSettings/images/AcquisitionAdvanced.drawio",
   "callouts": [
-    {"n": 1, "circle": [60, 684], "target": [216, 739]},
-    {"n": 2, "circle": [60, 741], "target": [216, 765]},
-    {"n": 3, "circle": [60, 798], "target": [216, 791]}
+    {"n": 1, "circle": [59, 653], "target": [215, 708]},
+    {"n": 2, "circle": [59, 710], "target": [215, 734]},
+    {"n": 3, "circle": [59, 767], "target": [215, 760]}
   ]
 }

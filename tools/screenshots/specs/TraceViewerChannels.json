@@ -2,10 +2,10 @@
   "image": "raw/TraceViewer.png",
   "output": "TraceViewer/images/TraceViewerChannels.drawio",
   "callouts": [
-    {"n": 1, "circle": [640, 503], "target": [556, 592]},
-    {"n": 2, "circle": [640, 563], "target": [556, 618]},
-    {"n": 3, "circle": [640, 623], "target": [556, 644]},
-    {"n": 4, "circle": [930, 225]},
-    {"n": 5, "circle": [1150, 820]}
+    {"n": 1, "circle": [639, 472], "target": [555, 561]},
+    {"n": 2, "circle": [639, 532], "target": [555, 587]},
+    {"n": 3, "circle": [639, 592], "target": [555, 613]},
+    {"n": 4, "circle": [929, 194]},
+    {"n": 5, "circle": [1149, 789]}
   ]
 }

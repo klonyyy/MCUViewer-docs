@@ -2,10 +2,10 @@
   "image": "raw/VarViewer.png",
   "output": "VariableViewer/images/VarViewer.drawio",
   "callouts": [
-    {"n": 1, "circle": [40, 86]},
-    {"n": 2, "circle": [258, 581]},
-    {"n": 3, "circle": [85, 855]},
-    {"n": 4, "circle": [362, 855]},
-    {"n": 5, "circle": [919, 535]}
+    {"n": 1, "circle": [39, 55]},
+    {"n": 2, "circle": [257, 550]},
+    {"n": 3, "circle": [84, 824]},
+    {"n": 4, "circle": [361, 824]},
+    {"n": 5, "circle": [918, 504]}
   ]
 }

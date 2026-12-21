@@ -2,7 +2,7 @@
   "image": "raw/AddVariable.png",
   "output": "VariableViewer/images/AddVariable.drawio",
   "callouts": [
-    {"n": 1, "circle": [130, 90], "target": [172, 178]},
-    {"n": 2, "circle": [440, 604], "target": [382, 629]}
+    {"n": 1, "circle": [129, 59], "target": [171, 147]},
+    {"n": 2, "circle": [439, 573], "target": [381, 598]}
   ]
 }

@@ -40,3 +40,5 @@ UI strings (window titles, tooltips, labels) are literals in those files - grep 
 - `example_project/example.mcuv` is the project all screenshots are taken with (its *.elf path points into
   MCUViewer-private). `example.mcuvproj` is the old 1.2.x version of it.
 - Never show the Hardware ID of the machine in a screenshot (`Hide-ShotRegion`).
+- No Windows title bar and no 1-2 px frame (window border, white draw.io margin, light line) around an image - it
+  stands out on the dark theme of the site. The screenshot tools crop them; crop hand-made images the same way.

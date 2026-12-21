@@ -42,7 +42,7 @@ this way we should be able to see a sine wave when we import sin_x in MCUViewer.
 
 4. Compile and download the firmware using VScode. For easier download while using MCUViewer please follow the instructions given in the next section.
 
-5. Start a new MCUViewer project, select the *.elf file and select GDB server as debug probe. Put the ip address 127.0.0.1 and port 3333 in the GDB server settings and close the window. 
+5. Start a new MCUViewer project, select the *.elf file and select `GDBSERVER` as the debug probe. Enter the IP address 127.0.0.1 and port 3333 and close the window. 
 
 ```{figure} ./images/settings.png
 :alt: MCUViewer Acquisition Settings with the GDB server probe at 127.0.0.1, port 3333

@@ -2,10 +2,10 @@
   "image": "raw/AcquisitionSettings.png",
   "output": "AcquisitionSettings/images/AcquisitionGeneral.drawio",
   "callouts": [
-    {"n": 1, "circle": [60, 180], "target": [216, 265]},
-    {"n": 2, "circle": [60, 237], "target": [216, 291]},
-    {"n": 3, "circle": [60, 294], "target": [216, 317]},
-    {"n": 4, "circle": [60, 351], "target": [216, 343]},
-    {"n": 5, "circle": [60, 408], "target": [216, 369]}
+    {"n": 1, "circle": [59, 149], "target": [215, 234]},
+    {"n": 2, "circle": [59, 206], "target": [215, 260]},
+    {"n": 3, "circle": [59, 263], "target": [215, 286]},
+    {"n": 4, "circle": [59, 320], "target": [215, 312]},
+    {"n": 5, "circle": [59, 377], "target": [215, 338]}
   ]
 }

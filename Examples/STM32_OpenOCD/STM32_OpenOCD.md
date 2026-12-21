@@ -44,19 +44,31 @@ Copying the openOCD config file to your project and only modifying the copy is r
 
 ## MCUViewer setup
 
-In MCUViewer the only thing you have to do is switch to GDBSERVER as debug probe in the Acquisition settings: 
+In MCUViewer the only thing you have to do is switch to `GDBSERVER` as debug probe in the Acquisition settings: 
 
-![Acquisition Settings](images/AcquisitionSettings.png)
+```{figure} ./images/AcquisitionSettings.png
+:alt: MCUViewer Acquisition Settings with the GDBSERVER probe connected to OpenOCD at 127.0.0.1, port 3333
+:width: 1000px
+:align: center
+```
 
 After that the MCUViewer should connect to the existing openOCD session and display the variables added to the plot: 
 
-![Start](images/Start.gif)
+```{figure} ./images/Start.gif
+:alt: MCUViewer plotting STM32 variables read through OpenOCD after starting the acquisition
+:width: 1000px
+:align: center
+```
 
 ## Flashing the firmware
 
-We can easily set up the flashing command for the button on the main panel, so that after a firmware change the firmware download can be triggered directly from MCUViewer. To do that please select the Options->Flashing and set it as follows: 
+We can easily set up the flashing command for the button on the main panel, so that after a firmware change the firmware download can be triggered directly from MCUViewer. To do that please select `Options -> Flashing` and set it as follows: 
 
-![Flashing](images/Flashing.png)
+```{figure} ./images/Flashing.png
+:alt: MCUViewer Flashing window with an OpenOCD command that programs the *.elf file of the project
+:width: 1000px
+:align: center
+```
 
 The command used in this example is:
 
@@ -64,4 +76,4 @@ The command used in this example is:
 openocd -f interface/stlink.cfg -f target/stm32g4x.cfg -c "program {{file}} verify reset exit" 
 ```
 
-where {file} is just an internal macro, which MCUViewer autocompletes with the *.elf file selected for the project. The additional pair of braces around it is Tcl quoting for OpenOCD, so that Windows paths with backslashes are passed correctly. 
+where `{file}` is just an internal macro, which MCUViewer autocompletes with the *.elf file selected for the project. The additional pair of braces around it is Tcl quoting for OpenOCD, so that Windows paths with backslashes are passed correctly. 

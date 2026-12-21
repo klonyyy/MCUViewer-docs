@@ -2,7 +2,7 @@
 
 usage: python annotate.py specs/<name>.json
 
-Spec format (all coordinates in screenshot pixels):
+Spec format (all coordinates in pixels of the raw image - the client area of the window, without its title bar):
 {
   "image":  "raw/<name>.png",                         # relative to tools/screenshots
   "output": "AcquisitionSettings/images/<name>.drawio", # relative to the repository root

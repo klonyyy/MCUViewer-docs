@@ -2,13 +2,13 @@
   "image": "raw/TraceTrigger.png",
   "output": "TraceViewer/images/TraceTrigger.drawio",
   "callouts": [
-    {"n": 1, "circle": [60, 88], "target": [36, 151]},
-    {"n": 2, "circle": [255, 88], "target": [268, 151]},
-    {"n": 3, "circle": [640, 130], "target": [544, 203]},
-    {"n": 4, "circle": [640, 200], "target": [553, 229]},
-    {"n": 5, "circle": [640, 340], "target": [480, 388]},
-    {"n": 6, "circle": [340, 86], "target": [440, 111]},
-    {"n": 7, "circle": [1040, 190], "target": [960, 215]},
-    {"n": 8, "circle": [1200, 760], "target": [1240, 850]}
+    {"n": 1, "circle": [59, 57], "target": [35, 120]},
+    {"n": 2, "circle": [254, 57], "target": [267, 120]},
+    {"n": 3, "circle": [639, 99], "target": [543, 172]},
+    {"n": 4, "circle": [639, 169], "target": [552, 198]},
+    {"n": 5, "circle": [639, 309], "target": [479, 357]},
+    {"n": 6, "circle": [339, 55], "target": [439, 80]},
+    {"n": 7, "circle": [1039, 159], "target": [959, 184]},
+    {"n": 8, "circle": [1199, 729], "target": [1239, 819]}
   ]
 }

@@ -2,7 +2,7 @@
   "image": "raw/RecorderSettings.png",
   "output": "Recorder/images/RecorderSettings.drawio",
   "callouts": [
-    {"n": 1, "circle": [345, 546], "target": [418, 596]},
-    {"n": 2, "circle": [530, 526], "target": [500, 583]}
+    {"n": 1, "circle": [344, 515], "target": [417, 565]},
+    {"n": 2, "circle": [529, 495], "target": [499, 552]}
   ]
 }

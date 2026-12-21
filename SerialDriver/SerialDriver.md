@@ -6,7 +6,7 @@ description: "Connect MCUViewer to any MCU over UART when the debug probe is not
 
 Serial driver allows you to use a serial port for communication in case the debug probe of your target is not supported or cannot be used due to lack of galvanic isolation or high EMI pollution. 
 
-Using serial driver is more intrusive than using debug probe direct memory readout, however in some applications it is the only option. The serial driver works with both [Variable Viewer](#VariableViewer) and [Recorder](#Recorder) modules.
+Using serial driver is more intrusive than using debug probe direct memory readout, however in some applications it is the only option. The serial driver works with both [Variable Viewer](#VariableViewer) and {ref}`Recorder` modules.
 
 (SerialDriverSetup)=
 ## Serial driver setup
