@@ -69,7 +69,7 @@ The serial number list and SWD speed are available once the library is found. Th
 (NetworkProbeSettings)=
 ### NETWORK PROBE
 
-The `NETWORK PROBE` samples the variables on its own and streams them to MCUViewer, so the delay of the network does not limit the sampling frequency. It can also receive the trace for the {ref}`TraceViewer` - select it as the trace probe in {ref}`TraceAcquisitionSettings`.
+The `NETWORK PROBE` samples the variables on its own and streams them to MCUViewer, so the delay of the network does not limit the sampling frequency. It can also receive the trace for the {ref}`TraceViewer` - select it as the trace probe in {ref}`TraceAcquisitionSettings`. How to build the probe and connect it to Wi-Fi is described in {ref}`NetworkProbeExample`.
 
 - `Probe` - list of the probes found on the local network. Selecting a probe fills in its address and port. The search starts when the window is opened, use the refresh button to repeat it. If there are several probes, click the button next to the list to blink the white LED of the selected one.
 - `Address` - IP address or host name of the probe. Type it if the probe is in another subnet, because the search does not reach it there.

@@ -75,4 +75,6 @@ How the instance works:
 
 `Introduction/images/VariableViewer.mp4` and `Recorder/images/RecorderDemo.mp4` are recorded by hand, no script makes them. A video in a `{figure}` plays by itself, muted and looped, and is several times smaller than the same GIF.
 
+Run on its own, not by `All.ps1`: `shots/NetworkProbe.ps1 -ProbeAddress <ip>` (`Examples/NetworkProbe/images/AcquisitionSettings.png`) - needs a NETWORK PROBE on the same network as the PC.
+
 Not covered (need other hardware or old setups): `Examples/C2000/*`, `Examples/GDBServer/*`, `SerialDriver/images/Setup.png`, `Profiling*.png`, `Speedup.gif`, `SerialDriverDetected.png`, `GeneralSettingsOnlineLicense.png` (needs a free seat on the test seat license).
